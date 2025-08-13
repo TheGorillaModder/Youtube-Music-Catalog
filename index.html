@@ -1,0 +1,154 @@
+<head>
+    <title>Youtube Music Catalog</title>
+    <style>
+        body {
+            background-color: darkred;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            margin-top: 80px;
+        }
+        .sectionContainer {
+            background-color: #330000;
+            padding: 50px;
+            border-radius: 100px;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .section {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+        .container {
+            width: 1200px;
+            height: 100%;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-content: flex-start;
+        }
+        .artist {
+            width: 100px;
+            text-align: center;
+            margin-right: 22px;
+        }
+        .artist img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+        }
+        .artist h3 {
+            margin: 8px 0 0 0;
+            font-size: 1.1em;
+        }
+        .header {
+            width: 100%;
+            height: 50px;
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            background-color: black;
+            align-items: center;
+            align-content: center;
+            align-self: center;
+        }
+        .headerInternal {
+            position: relative;
+            color: white;
+            width: 1200px;
+            height: 100%;
+            align-content: center;
+            font-weight: 1000;
+            padding-left: 20px;
+            left: calc(50% - 600px);
+        }
+        #controls {
+            text-align: center;
+            margin: 20px;
+        }
+        button {
+            margin: 0 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header"><div class="headerInternal">Youtube Music Catalog</div></div>
+
+    <div id="controls">
+        <button id="playBtn">Play</button>
+        <button id="stopBtn">Stop</button>
+    </div>
+
+    <div id="player" style="width:640;height:360;"></div>
+
+    <div class="container">
+        <div class="sectionContainer"><h2>Popular Artists</h2><div class="section" id="popular-artists"></div></div>
+        <div class="sectionContainer"><h2>Pop Artists</h2><div class="section" id="pop-artists"></div></div>
+        <div class="sectionContainer"><h2>Rap Artists</h2><div class="section" id="rap-artists"></div></div>
+        <div class="sectionContainer"><h2>Rock Artists</h2><div class="section" id="rock-artists"></div></div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: 'O0Id0olaeFw',
+                playerVars: { controls: 0, autoplay: 0, modestbranding: 1, loop: 1, playlist: 'O0Id0olaeFw' }
+            });
+        }
+
+        document.getElementById('playBtn').addEventListener('click', () => {
+            if(player) player.playVideo();
+        });
+
+        document.getElementById('stopBtn').addEventListener('click', () => {
+            if(player) player.stopVideo();
+        });
+
+        const popularArtistsElement = document.getElementById('popular-artists');
+        const popArtistsElement = document.getElementById('pop-artists');
+        const rapArtistsElement = document.getElementById('rap-artists');
+        const rockArtistsElement = document.getElementById('rock-artists');
+
+        const popularArtists = [["Justin Beiber", "https://yt3.googleusercontent.com/_w3N7jSKdoxdLc0XWLCvC5hHKBZlPiwYWF3623mdwY86VVStbaIdSvnpA9tdUW_9MjoNwgO67w=s160-c-k-c0x00ffffff-no-rj"],["Drake", "https://yt3.googleusercontent.com/ytc/AIdro_lCPp6jFXJWIVHM0fIK5HofL3nyLOsmhu1Ek2OwyppYlOM=s160-c-k-c0x00ffffff-no-rj"],["Taylor Swift", "https://yt3.googleusercontent.com/G4HuLQ3YDbWF_Vy1wZ3TaHG-i_KtHivnlCsREJNqcdAaysxZDRJ4G9jDjPv9MV3Hzn-W9Fqr=s160-c-k-c0x00ffffff-no-rj"],["Ed Sheeran", "https://yt3.googleusercontent.com/pZQ5JMD4EOI8TcNYAPTzMexe_fC0CKnb_hYlV4rPfIzmDidF239fH1XKmzkeT30XSg7fxNwc_w=s160-c-k-c0x00ffffff-no-rj"],["The Weeknd", "https://yt3.googleusercontent.com/WHvw1ak1FcJaHeEiTmG2iN0dqEjjPxAtT_tA8ruJ3MlNr9I-RHsAur1iAenYeQN_d6LNPH2Z8Ic=s160-c-k-c0x00ffffff-no-rj"],["Bruno Mars", "https://yt3.googleusercontent.com/DFAj5Pcujo1P0iXe8x4XoZwwItN9cbHnDxbdamvhqSTzXTmyNlqsE1HN2bEQN5vpXE6SB1IAoCM=s160-c-k-c0x00ffffff-no-rj"],["Billie Eilish", "https://yt3.googleusercontent.com/dirvtoDAmx-u0UR76-pxfhYL6Wxj2vfL2geUcxDwk62tTWWhGG6QDGc63RG3NdOz38-yBwRHDQ=s160-c-k-c0x00ffffff-no-rj"],["Ariana Grande", "https://yt3.googleusercontent.com/vLWO1tajYHyFJ3lGkcMxKMayA-ZNUqCUYj5bOO8TWhNVL7EV-bjxmguUkZ3B2dMsAtZYir8r=s160-c-k-c0x00ffffff-no-rj"],["Post Malone", "https://yt3.googleusercontent.com/CYKmEPOqcWMzKWbANlT9ok3-mkYxdiAMCh-YaXW8a19qfuT4ZQEar0OkIa8Rkd1tFSQO1Yq3bDA=s160-c-k-c0x00ffffff-no-rj"]];
+        const popArtists = [["Taylor Swift", "https://yt3.googleusercontent.com/G4HuLQ3YDbWF_Vy1wZ3TaHG-i_KtHivnlCsREJNqcdAaysxZDRJ4G9jDjPv9MV3Hzn-W9Fqr=s160-c-k-c0x00ffffff-no-rj"],["Ed Sheeran", "https://yt3.googleusercontent.com/pZQ5JMD4EOI8TcNYAPTzMexe_fC0CKnb_hYlV4rPfIzmDidF239fH1XKmzkeT30XSg7fxNwc_w=s160-c-k-c0x00ffffff-no-rj"],["Ariana Grande", "https://yt3.googleusercontent.com/vLWO1tajYHyFJ3lGkcMxKMayA-ZNUqCUYj5bOO8TWhNVL7EV-bjxmguUkZ3B2dMsAtZYir8r=s160-c-k-c0x00ffffff-no-rj"],["Billie Eilish", "https://yt3.googleusercontent.com/dirvtoDAmx-u0UR76-pxfhYL6Wxj2vfL2geUcxDwk62tTWWhGG6QDGc63RG3NdOz38-yBwRHDQ=s160-c-k-c0x00ffffff-no-rj"],["Dua Lipa", ""],["Selena Gomez", ""],["Shawn Mendes", ""],["Camila Cabello", ""],["Halsey", ""]];
+        const rapArtists = [["Drake", "https://yt3.googleusercontent.com/ytc/AIdro_lCPp6jFXJWIVHM0fIK5HofL3nyLOsmhu1Ek2OwyppYlOM=s160-c-k-c0x00ffffff-no-rj"],["Post Malone", "https://yt3.googleusercontent.com/CYKmEPOqcWMzKWbANlT9ok3-mkYxdiAMCh-YaXW8a19qfuT4ZQEar0OkIa8Rkd1tFSQO1Yq3bDA=s160-c-k-c0x00ffffff-no-rj"],["Kendrick Lamar", ""],["Travis Scott", ""],["J. Cole", ""],["Lil Baby", ""],["Megan Thee Stallion", ""],["Doja Cat", ""],["Lil Durk", ""]];
+        const rockArtists = [["Foo Fighters", ""],["Imagine Dragons", ""],["Red Hot Chili Peppers", ""],["Green Day", ""],["Muse", ""],["The Killers", ""],["Linkin Park", ""],["Arctic Monkeys", ""],["Paramore", ""]];
+
+        function renderArtists(artistSection, artists) {
+            artists.forEach(element => {
+                let div = document.createElement('div');
+                div.className = 'artist';
+                let img = document.createElement('img');
+                img.src = element[1];
+                img.alt = "Artist profile picture";
+                let h3 = document.createElement('h3');
+                h3.textContent = element[0];
+                div.appendChild(img);
+                div.appendChild(h3);
+                artistSection.appendChild(div);
+            });
+        }
+
+        renderArtists(popularArtistsElement, popularArtists);
+        renderArtists(popArtistsElement, popArtists);
+        renderArtists(rapArtistsElement, rapArtists);
+        renderArtists(rockArtistsElement, rockArtists);
+    </script>
+</body>
+>
